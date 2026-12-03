@@ -1,15 +1,14 @@
 import argparse,json,time
 from pathlib import Path
 import numpy as np
-from PIL import Image
+from image_io import read_image
 from segment import segment
 from validation import quality,load_masks,evaluate,border_ids
 from cellpose_adapter import predict
 
 def main():
     p=argparse.ArgumentParser(); p.add_argument('sample',type=Path); p.add_argument('--weights'); p.add_argument('--dark',action='store_true'); a=p.parse_args()
-    with Image.open(a.sample/'images'/ (a.sample.name+'.png')) as im:
-        x=np.asarray(im.convert('L'))
+    x=read_image(a.sample/'images'/ (a.sample.name+'.png'))
     truth=load_masks(a.sample/'masks',x.shape)
     result={'sample':a.sample.name,'quality':quality(x),'evaluation_scope':'benchmark replay; training overlap unknown','methods':{}}
     for name in ['watershed','cellpose']:
