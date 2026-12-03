@@ -21,3 +21,7 @@ D2部分验收：新增 quantify.py、image_io.py、batch.py、tests/test_quanti
 
 ## D4（部分验收）
 新增有限两步科研工具执行器、规则规划、参数白名单、原子状态记录、证据哈希及确定性报告。云端副本26项回归测试通过（0.66s）。Ollama适配未实测，未接入Web，无动态规划或恢复。详见 [D4验收](docs/D4_VALIDATION.md)。保留D1-D3遗留任务，未进入D5。
+
+## D5（部分验收）
+D5 部分验收：实际重新探测 PyPI、BBBC、GitHub DNS 均失败，Cellpose/Streamlit缺失，Ollama 11434连接失败。新增4百万像素单图读取限制、Web规则Agent调用及状态展示、3项验收测试。D4本地副本加同内容修改执行 pytest：29 passed in 0.87s；app.py语法编译成功。真实无标注 skimage.data.cell 样本经规则Agent、批处理、定量、证据报告及ZIP导出测试通过；另一次运行成功1张、失败0张、候选1个，总耗时0.123933752秒，非准确率或独立泛化评估。16位TIFF读入测试通过。未执行浏览器、真实模型、真实人工标注对照、全新依赖安装或远端完整检出。Web历史目录改为 outputs/agent/jobs，旧任务仍在原目录但不显示。像素限制仅覆盖 image_io 读取路径，不是全局内存/时间限制；任务仍同步，未实现恢复。规则Agent非LLM，Web尚无真实模型入口。
+详见 [D5验收](docs/D5_VALIDATION.md)。
