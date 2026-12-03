@@ -7,3 +7,7 @@
 
 ## D1.1（部分验收）
 新增 validation.py、cellpose_adapter.py、compare.py 和8项人工测试（云端副本8项通过，0.54s）。真实模型、真实标注及完整对照入口尚未运行；DNS阻塞仍存在。Cellpose 3.x适配未实测，权重许可待核验。详见 [D1.1验收](docs/D1_1_VALIDATION.md)。未进入D2。
+
+## D2
+D2部分验收：新增 quantify.py、image_io.py、batch.py、tests/test_quantify.py，修复 compare.py 灰度高位深读取。云端副本全部16项测试通过（0.76s），包含旧12项及新增4项。Git clone 因 DNS 失败，使用已有旧代码副本和本次同内容新增代码测试，未验证远端完整检出。面积、周长为像素单位，圆度为离散估计可超过1，零周长为空；边界目标标记但不剔除。批处理仅传统算法，支持可选人工标注及计数MAE、逐图F1，记录失败、文件及标注哈希、依赖版本。真实模型、真实标注对照仍未完成；本次测试为人工数据，未测试完整 compare.py 入口。RGB转灰度，不支持多通道定量或多帧；16位灰度PNG读取测试通过，TIFF未单独验证。输出目录必须不存在。未进入D3。
+详见 [D2验收](docs/D2_VALIDATION.md)。运行 `python batch.py data/images outputs/run1`。
