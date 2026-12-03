@@ -18,3 +18,6 @@ D2部分验收：新增 quantify.py、image_io.py、batch.py、tests/test_quanti
 
 ## D3（部分验收）
 新增本地Streamlit工作台、批量任务历史、图像对照、统计图及CSV/JSON/ZIP导出。云端副本19项测试通过（0.58s），界面语法编译通过；Streamlit缺失且DNS失败，未启动浏览器。真实模型和标注验证仍待完成。详见 [D3验收](docs/D3_VALIDATION.md)。安装 `python -m pip install -r requirements-web.txt`，启动 `python -m streamlit run app.py --server.address 127.0.0.1`。未进入D4。
+
+## D4（部分验收）
+新增有限两步科研工具执行器、规则规划、参数白名单、原子状态记录、证据哈希及确定性报告。云端副本26项回归测试通过（0.66s）。Ollama适配未实测，未接入Web，无动态规划或恢复。详见 [D4验收](docs/D4_VALIDATION.md)。保留D1-D3遗留任务，未进入D5。
