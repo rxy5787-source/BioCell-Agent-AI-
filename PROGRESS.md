@@ -1,3 +1,6 @@
 # D0 进度
 
 2026-12-03：已完成初步场景分析、六个官方仓库页面调研、BBBC038 数据来源与论文许可确认、D1-D5 路线、项目规范、CPU基线依赖及环境检查脚本。云端实际导入基础包成功，Cellpose 未安装；PyPI DNS 失败。尚未验证新环境安装、用户电脑、模型权重条款、真实数据下载和模型推理。脚本自身尚未在仓库检出后执行。D0 部分验收，阻塞项见 docs/D0_RESEARCH.md。仓库原本公开，未改变可见性。未进入 D1。
+
+## D1（部分验收）
+已实现 CPU Otsu/watershed 分割、候选计数、掩膜及叠加图、JSON 溯源。云端副本 4 项测试通过；内置真实显微样本输出 1 个候选对象，非验证细胞数。运行 `python -m pytest -q` 和 `python segment.py --sample --out outputs/sample`。Cellpose 与 BBBC 下载仍受 DNS 阻塞；人工标注评估、模型适配、质量检测待完成。详见 docs/D1_VALIDATION.md。未进入 D2。
