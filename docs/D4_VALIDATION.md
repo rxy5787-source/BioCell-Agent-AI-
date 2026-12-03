@@ -1,0 +1,2 @@
+# D4 部分验收
+参考 LangGraph 状态/节点及 learn-claude-code 工具白名单的一般设计思想，本轮未重新阅读官方文档，不引入框架。新增 agent.py 和7项测试。实际在D3云端副本加新增代码运行 python -m pytest -q：26 passed in 0.66s。规则规划固定两步 analyze/report，非自主规划；白名单和严格参数校验，原子JSON状态写入，证据报告哈希，确定性报告，不允许模型自由生成科研结论。Ollama本地HTTP适配未运行，模拟来源仅标签，未进行模拟模型测试；来源标签由调用者提供，不是认证。未接入Web界面，未实现恢复、全局运行时间预算、动态工具选择或真实模型语义评估。D1-D3遗留事项全部保留。未进入D5。未验证远端完整检出。调用示例：from agent import execute, rule_plan; execute('outputs/agent', [('sample.png', open('sample.png','rb').read())], rule_plan())。
