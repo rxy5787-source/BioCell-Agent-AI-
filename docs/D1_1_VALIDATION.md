@@ -1,0 +1,2 @@
+# D1.1 部分验收
+2026-12-03 云端重新探测：numpy 2.3.5、scipy 1.17.0、skimage 0.26.0；Cellpose 不存在，PyPI 与 BBBC DNS 均失败。新增质量描述指标、边界标签、PNG逐实例标注导入、IoU阈值优先的一对一匹配、F1及计数误差。新增 Cellpose 3.x CPU 本地权重适配（接口假设尚未实测，权重许可待核验），compare.py 单样本对照入口。云端副本新增8项人工测试实际通过（0.54s）；未重跑旧测试或完整对照入口。真实标注未下载，真实模型未运行，无真实对照指标。质量指标没有经验证的合格阈值；极值比例不等于传感器饱和率。比较入口将图像转8位灰度，不能用于保留高位深定量强度；密集实例匹配矩阵可能耗内存；耗时包含评估及模型初始化。使用官方 BBBC038 下载入口 https://bbbc.broadinstitute.org/BBBC038 ，本地解压后运行 python compare.py data/stage1_train/<sample_id> --weights models/<licensed_weight>；仅使用可信来源权重，不上传。未提供权重时记录错误，不伪装为AI结果。D1.1部分验收，未进入D2。
