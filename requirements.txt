@@ -1,0 +1,7 @@
+# D0 CPU baseline; verified imports in cloud, fresh install pending
+numpy==2.3.5
+scipy==1.17.0
+scikit-image==0.26.0
+Pillow==12.3.0
+pytest==9.0.2
+# Cellpose and torch CPU installation deferred until D1 compatibility/license check.
